@@ -16,9 +16,9 @@ jobs:
       - name: Build Website
         run: npx parcel build "src/index.html" --dist-dir "dist" --public-url "/"
       - name: Lint HTML
-        run: htmlhint "**/*.html"
+        run: npx htmlhint "**/*.html"
       - name: Lint CSS
-        run: styleling "**/*.css"
+        run: npx styleling "**/*.css"
       - name: Success Message
         if: always()
         run: echo "build and lint Job Last Step"
