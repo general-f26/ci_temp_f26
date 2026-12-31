@@ -18,7 +18,7 @@ jobs:
       - name: Lint HTML
         run: npx htmlhint "**/*.html"
       - name: Lint CSS
-        run: npx styleling "**/*.css"
+        run: npx stylelint "**/*.css"
       - name: Success Message
         if: always()
         run: echo "build and lint Job Last Step"
