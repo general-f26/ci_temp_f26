@@ -1,0 +1,24 @@
+name: ci_dev
+on:
+  pull_request:
+    branches:
+      - develop
+jobs:
+  build_lint_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome Step
+        run: echo "Welcme to the Build & Lint Job"
+      - name: Checkout Repo From Github
+        uses: actions/checkout@v7
+      - name: Install Project Dependecies
+        run: npm ci
+      - name: Build Website
+        run: npx parcel build "src/index.html" --dist-dir "dist" --public-url "/"
+      - name: Lint HTML
+        run: npx htmlhint "**/*.html"
+      - name: Lint CSS
+        run: npx stylelint "**/*.css"
+      - name: Success Message
+        if: always()
+        run: echo "build and lint Job Last Step"
