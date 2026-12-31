@@ -39,5 +39,5 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-     - name: Push Image to Dockerhub
-       run: docker image push "imranucp/app:latest"
+      - name: Push Image to Dockerhub
+        run: docker image push "imranucp/app:latest"
