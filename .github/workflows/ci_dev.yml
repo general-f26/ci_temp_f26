@@ -2,7 +2,7 @@ name: ci_dev
 on:
   pull_request:
   branches:
-    develop:
+    - develop
 jobs:
   build_lint_job:
     runs-on: ubuntu-latest
